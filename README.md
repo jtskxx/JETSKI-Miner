@@ -30,7 +30,8 @@
 - **Always up to date:** Automatic miner and kernel updates, delivered in place. No action needed
 - **Always mining**: Automatic pool failover when pool goes offline and hot-key switch
 - **Better data. Better tuning**: Live telemetry overclocks, core/mem clocks, hashrate and efficiency in your pool **HASHRATE** tab
-- **Your GPU, tuned:** Auto-OC will benchmark your GPU and tune it for each kernel, within your temperature and/or power limits. 
+- **Your GPU, tuned:** Auto-OC will benchmark your GPU and tune it for each kernel, within your temperature and/or power limits
+- GPU and CPU together: Mine any supported CPU algorithm alongside GPU mining
 
 
 
@@ -38,11 +39,12 @@
 
 ### GPU algorithms
 
-| Coin | Algorithm | Command-line selection | Developer fee |
+| Coin | Algorithm | Command-line selection | Developer fee |   
 | --- | --- | --- | --- |
 | Pearl | PearlHash | `-a pearlhash` | 2% |
 | Quantus | Poseidon2 | `-a quantus` | 2% |
 | Parano1d | Poseidon2b | `-a parano1d` | 2% |
+| NEB | NebHash | `-a neb` | 2% |
 
 ### CPU algorithms
 
@@ -69,25 +71,54 @@ Join **JETSKI Pool** at **[pool.jetskipool.ai](https://pool.jetskipool.ai/)**
 ./JETSKI-Miner -a <algorithm> -u <wallet> -p <pool> -w <worker>
 ```
 
+
+### Pool
+
 | Option | Purpose |
 | --- | --- |
 | `-a, --algorithm NAME` | Algorithm |
 | `-u, --user ADDRESS` | Payout wallet address |
 | `-p, --pool HOST:PORT` | Primary pool, explicit transport URLs are also accepted |
-| `-w, --worker NAME` | Optional worker name |
+| `-w, --worker NAME` |  Worker name |
 | `--pool2 HOST:PORT` | Backup pool: add `--pool3`, `--pool4`, etc... |
+| `--proxy URL` | Proxy server URL, e.g. `socks5://PROXY_HOST:1080` |
+
+### GPU
+
+| Option | Purpose |
+| --- | --- |
 | `--gpus LIST` | `auto`, `all` or indexes such as `0,2`; default: all visible GPUs |
-| `--list-gpus` | List GPUs and exit |
-| `--list-algorithms` | List supported algorithms and exit |
-| `--cpu-algorithm NAME` | Enable CPU mining alongside GPU mining|
+| `--lock-core MHZ` | Cap the core clock while mining: one value, or one per GPU such as `1800,0,1500` |
+| `--lock-memory MHZ` | Lock the memory clock while mining, e.g. `7001` |
+| `--auto-tuner [MODE]` | Auto-tune GPU clocks, see [Auto-tune](#auto-tune) |
+| `--kernel auto\|0\|1\|2\|3` | Kernel choice; default `auto` |
+
+### CPU mining
+
+| Option | Purpose |
+| --- | --- |
+| `--cpu-algorithm NAME` | Enable CPU mining alongside GPU mining |
 | `--cpu-pool HOST:PORT` | CPU mining pool, repeat for backup pools |
-| `--cpu-user WALLET` | Payout wallet address for CPU mining |
-| `--cpu-threads N` | CPU mining thread count, defaults to `all` |
+| `--cpu-user WALLET` | Payout wallet address |
+| `--cpu-threads N` | Thread count; default: automatic |
+| `--cpu-1gb-pages` | RandomX: use reserved 1 GiB huge pages (Linux) |
+| `--no-cpu-msr` | RandomX: leave the CPU prefetcher settings as they are  |
+
+### General
+
+| Option | Purpose |
+| --- | --- |
+| `--hashski KEY` | Link and manage this rig from your hashski account |
 | `--log LEVEL` | `0`: compact - `1`: UTC timestamps and uptime - `2`: also GPU details |
 | `--no-auto-update` | Disable automatic updates |
 | `--no-telemetry` | Disable publisher telemetry |
-| `--proxy URL` | Proxy server URL, e.g. `socks5://PROXY_HOST:1080` |
-| `-V, --version` | Show the version |
+
+### Info
+
+| Option | Purpose |
+| --- | --- |
+| `--list-gpus` | List GPUs and exit |
+| `--list-algorithms` | List supported algorithms and exit |
 | `-h, --help` | Show help |
 <details>
 <summary><strong>Keyboard controls</strong></summary>
@@ -114,15 +145,14 @@ In your Flight Sheet, select **Custom** miner and enter:
 | --- | --- |
 | Miner name | `jetski-miner` |
 | Installation URL | `https://dl2.jetskipool.ai/miner/hiveos/jetski-miner-latest.tar.gz` |
-| Hash algorithm | `pearlhash` or `quantus` |
+| Hash algorithm | `pearlhash`,`quantus`,`parano1d`,`neb`,`randomx`|
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | Pool server |
 | Extra config arguments | Optional, for example `--log 2` or `--gpus 0,2` |
 
-- **Missing from HiveOS?** Set new algorithms and miner options directly in **Extra config arguments**. No need to wait for HiveOS to update its lists
-Use `-a ALGORITHM` to override the algorithm field, e.g. `-a pearlhash`
+- **Missing from HiveOS?** Set new algorithms and miner options directly in **Extra config arguments**. No need to wait for HiveOS to update its lists. Use `-a ALGORITHM` to override the algorithm field, e.g. `-a pearlhash`
 - **Backup pools:** Add one pool per line in **Pool URL**, or use `--pool2 HOST:PORT` in **Extra config arguments**
-- **Updates:** Keep the installation URL above. `--no-auto-update` disables both HiveOS package and miner updates
+- **Overclocking**: `--auto-tuner` tries core and memory clocks while mining and keeps a setting only if it beats your starting point. Power limit, offsets and fans stay with Hive
 
 ## Docker
 
