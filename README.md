@@ -45,12 +45,14 @@
 | Quantus | Poseidon2 | `-a quantus` | 2% |
 | Parano1d | Poseidon2b | `-a parano1d` | 2% |
 | NEB | NebHash | `-a neb` | 2% |
+| TCASH | TCASH | `-a tcash` | 2% |
 
 ### CPU algorithms
 
 | Coin | Algorithm | Command-line selection | Developer fee |
 | --- | --- | --- | --- |
 | Monero | RandomX | `-a randomx` | 0.5% |
+| Zecnero | RandomX v2 | `-a zecnero` | 0.5% |
 
 
 ## Quick start
