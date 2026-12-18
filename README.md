@@ -147,7 +147,7 @@ In your Flight Sheet, select **Custom** miner and enter:
 | --- | --- |
 | Miner name | `jetski-miner` |
 | Installation URL | `https://dl2.jetskipool.ai/miner/hiveos/jetski-miner-latest.tar.gz` |
-| Hash algorithm | `pearlhash`,`quantus`,`parano1d`,`neb`,`randomx`|
+| Hash algorithm | `pearlhash`,`quantus`,`parano1d`,`neb`,`randomx`,`tcash`,`zecnero`|
 | Wallet and worker template | `%WAL%.%WORKER_NAME%` |
 | Pool URL | Pool server |
 | Extra config arguments | Optional, for example `--log 2` or `--gpus 0,2` |
