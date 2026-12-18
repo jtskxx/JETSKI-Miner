@@ -42,9 +42,9 @@
 | Coin | Algorithm | Command-line selection | Developer fee |   
 | --- | --- | --- | --- |
 | Pearl | PearlHash | `-a pearlhash` | 2% |
-| Quantus | Poseidon2 | `-a quantus` | 2% |
+| Quantus | Poseidon2 | `-a quantus` | 1% |
 | Parano1d | Poseidon2b | `-a parano1d` | 2% |
-| NEB | NebHash | `-a neb` | 2% |
+| NEB | NebHash | `-a neb` | 1% |
 | TCASH | TCASH | `-a tcash` | 2% |
 
 ### CPU algorithms
