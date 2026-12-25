@@ -90,10 +90,19 @@ Join **JETSKI Pool** at **[pool.jetskipool.ai](https://pool.jetskipool.ai/)**
 | Option | Purpose |
 | --- | --- |
 | `--gpus LIST` | `auto`, `all` or indexes such as `0,2`; default: all visible GPUs |
+| `--kernel auto\|0\|1\|2\|3` | Kernel choice; default `auto` |
+| `--auto-tuner [MODE]` | Auto-tune GPU clocks, see [Auto-tune](#auto-tune) |
+| `--auto-tuner-new` | Start a fresh search instead of checking the saved result |
+| `--power-limit W` | Board power limit in watts, e.g. `200` |
 | `--lock-core MHZ` | Cap the core clock while mining: one value, or one per GPU such as `1800,0,1500` |
 | `--lock-memory MHZ` | Lock the memory clock while mining, e.g. `7001` |
-| `--auto-tuner [MODE]` | Auto-tune GPU clocks, see [Auto-tune](#auto-tune) |
-| `--kernel auto\|0\|1\|2\|3` | Kernel choice; default `auto` |
+
+| `--core-offset MHZ` | Core clock offset in MHz, e.g. `150` |
+| `--memory-offset MHZ` | Memory clock offset in MHz, e.g. `1000` |
+| `--xbar-offset MHZ` | XBAR (crossbar) clock offset in MHz, e.g. `-150` |
+| `--xbar-ratio RATIO` | XBAR clock divided by core clock on RTX 50 series GPUs, e.g. `0.8` |
+| `--core-voltage-floor MV` | Adjust the minimum core voltage in mV, e.g. `-50` on Linux |
+| `--xbar-voltage-floor MV` | Adjust the minimum XBAR supply voltage in mV  |
 
 ### CPU mining
 
@@ -206,7 +215,7 @@ The same data helps push miner and kernel optimizations further
 
 ## Auto-tune
 
-  **Your GPU, tuned while it mines.** Tries core and memory clocks on live mining and keeps a setting only if it beats your starting point
+**Auto-tuner** uses advanced algorithms to tune each GPU independently while you mine. On supported cards, it adjusts core/memory offsets, core/memory clock locks, XBAR and voltage. It keeps only changes that improve your results within your power, temperature and stability limits
 
   **Off by default.** Enable with **`--auto-tuner`** 
 
